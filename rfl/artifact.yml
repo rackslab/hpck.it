@@ -1,9 +1,9 @@
 ---
-version: 1.10.0
+version: 1.11.0
 source: https://github.com/rackslab/RFL/archive/refs/tags/v{{ version | gittag }}.tar.gz
 checksums:
-  '1.10.0':
-    sha256: 3c1dc826e219be63525549b85e42f24b9ea1328004874785b84bee8fa5914c11
+  '1.11.0':
+    sha256: 5a408413f8e2f80de7368fedc1e0bb27081cd102bb18de4ae85461cf262d8f8a
 rpm:
   release: 1
 deb:
