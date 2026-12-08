@@ -1,6 +1,6 @@
 Description: uwsgi in sbin on RHEL
 Formats: rpm
-Last-Update: 2025-05-26
+Last-Update: 2026-06-11
 Forwarded: no
 Author: Rémi Palancher <remi@rackslab.io>
 

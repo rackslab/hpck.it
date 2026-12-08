@@ -215,20 +215,14 @@ install -p -m 0644 lib/wsgi/agent/* %{buildroot}%{_datadir}/slurm-web/wsgi/agent
 
 # Move executables in libexec dedicated subdir
 install -d %{buildroot}%{_libexecdir}/slurm-web
-{% if pkg.version.major | int < 6 %}
-mv %{buildroot}%{_bindir}/* %{buildroot}%{_libexecdir}/slurm-web/
-{% else %}
 install -p -m 0755 lib/exec/slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/
 ln -s slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/slurm-web-agent
 ln -s slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/slurm-web-connect-check
 ln -s slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/slurm-web-gateway
 ln -s slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/slurm-web-gen-jwt-key
-{% if pkg.version.major | int > 6 %}
 ln -s slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/slurm-web-gen-session-key
-{% endif %}
 ln -s slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/slurm-web-ldap-check
 ln -s slurm-web-compat %{buildroot}%{_libexecdir}/slurm-web/slurm-web-show-conf
-{% endif %}
 
 # Install frontend application in datadir
 cp -vdr --no-preserve=ownership frontend/dist %{buildroot}%{_datadir}/slurm-web/frontend
@@ -277,19 +271,13 @@ install -p -m 0644 docs/modules/conf/examples/agent.ini %{buildroot}%{_docdir}/s
 %files -n python3-%{name}
 %license LICENSE
 %doc README.md
-{% if pkg.version.major | int > 5 %}
 %doc %{_mandir}/man1/slurm-web.*
-{% endif %}
 %doc %{_mandir}/man1/slurm-web-show-conf.*
 %{python3_sitelib}/slurmweb/
 %{python3_sitelib}/*-*.%{_pysuffix}/
 %{_sysconfdir}/slurm-web
-{% if pkg.version.major | int > 5 %}
 %{_bindir}/slurm-web
-{% endif %}
-{% if pkg.version.major | int > 5 %}
 %{_libexecdir}/slurm-web/slurm-web-compat
-{% endif %}
 %{_libexecdir}/slurm-web/slurm-web-show-conf
 %{_sysusersdir}/slurm-web.conf
 %{_sharedstatedir}/slurm-web
@@ -298,16 +286,12 @@ install -p -m 0644 docs/modules/conf/examples/agent.ini %{buildroot}%{_docdir}/s
 %doc %{_mandir}/man1/slurm-web-gateway.*
 %doc %{_mandir}/man1/slurm-web-ldap-check.*
 %doc %{_mandir}/man1/slurm-web-gen-jwt-key.*
-{% if pkg.version.major | int > 6 %}
 %doc %{_mandir}/man1/slurm-web-gen-session-key.*
-{% endif %}
 %doc %{_docdir}/slurm-web-gateway/examples/gateway.ini
 %{_libexecdir}/slurm-web/slurm-web-gateway
 %{_libexecdir}/slurm-web/slurm-web-ldap-check
 %{_libexecdir}/slurm-web/slurm-web-gen-jwt-key
-{% if pkg.version.major | int > 6 %}
 %{_libexecdir}/slurm-web/slurm-web-gen-session-key
-{% endif %}
 %{_datadir}/slurm-web/frontend
 %{_datadir}/slurm-web/wsgi/gateway
 %{_datadir}/slurm-web/conf/gateway.yml

@@ -1,16 +1,16 @@
 Description: Change expected error messages to match those produced by
  libs on openSUSE Leap 15.
-Last-Update: 2025-12-10
-Author: Rémi Palancher <remi@rackslab.io>
+Last-Update: 2026-06-11
 Forwarded: no
 Distributions: suse15
+Author: Rémi Palancher <remi@rackslab.io>
 
 
 diff --git a/slurmweb/tests/apps/test_gateway.py b/slurmweb/tests/apps/test_gateway.py
-index 2e1a400..628ea16 100644
+index 644c106..5283c74 100644
 --- a/slurmweb/tests/apps/test_gateway.py
 +++ b/slurmweb/tests/apps/test_gateway.py
-@@ -139,7 +139,7 @@ class TestGatewayApp(TestGatewayBase):
+@@ -143,7 +143,7 @@ class TestGatewayApp(TestGatewayBase):
              [
                  "ERROR:slurmweb.apps.gateway:Unable to retrieve agent info from url "
                  "http://localhost: [ContentTypeError] 0, message='', "
@@ -19,7 +19,7 @@ index 2e1a400..628ea16 100644
              ],
          )
  
-@@ -206,7 +206,7 @@ class TestGatewayApp(TestGatewayBase):
+@@ -210,7 +210,7 @@ class TestGatewayApp(TestGatewayBase):
              [
                  "ERROR:slurmweb.apps.gateway:Unable to retrieve agent info from url "
                  "http://localhost: [ClientConnectorSSLError] Cannot connect to host "

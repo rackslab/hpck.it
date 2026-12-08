@@ -17,9 +17,6 @@ Build-Depends:
  python3-flask-cors,
  python3-ldap,
  python3-markdown,
-{% if version.major | int < 7 %}
- python3-parameterized,
-{% endif %}
  python3-prometheus-client,
  python3-pytest,
  python3-racksdb-web,
@@ -52,10 +49,8 @@ Depends:
  ${python3:Depends},
  python3-slurm-web (= ${binary:Version}),
  python3-markdown,
-{% if version.major | int > 6 %}
  python3-rfl-authentication-ldap,
  python3-rfl-authentication-oidc,
-{% endif %}
  acl,
 Description: Web interface for Slurm HPC workload manager: gateway component
  This software provides a web interface to monitor and manage an HPC cluster
