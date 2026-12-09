@@ -10,7 +10,7 @@ Official releases:
 
 ```
 export FATBUILDR_URI=https://build.rackslab.io/pkgs
-export BUILD_MESSAGE="New upstream release v3.0.0"
+export BUILD_MESSAGE="New upstream release v4.0.0"
 export ARTIFACT=slurm-quota
 fatbuildrctl build -a ${ARTIFACT} -m "${BUILD_MESSAGE}" -d el9
 ```

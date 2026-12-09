@@ -1,9 +1,9 @@
 ---
-version: 3.0.1
+version: 4.0.0
 source: https://github.com/rackslab/slurm-quota/archive/refs/tags/v{{ version | gittag }}.tar.gz
 checksums:
-  '3.0.1':
-    sha256: d70e7098249b8b8bba4fd59a0cd6b1e63705dfccf51916521c69e04f042bd097
+  '4.0.0':
+    sha256: 1d716488dc06a7d35f4193fd3837fad28d817fe304a37cf7030a9919ed8530bd
 rpm:
   release: 1
 deb:
