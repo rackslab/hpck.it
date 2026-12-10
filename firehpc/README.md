@@ -23,6 +23,7 @@ $ fatbuildrctl build --artifact node-debian11 --distribution firehpc --subdir fi
 $ fatbuildrctl build --artifact node-debian12 --distribution firehpc --subdir firehpc/envs
 $ fatbuildrctl build --artifact node-debian13 --distribution firehpc --subdir firehpc/envs
 $ fatbuildrctl build --artifact node-debian14 --distribution firehpc --subdir firehpc/envs
+$ fatbuildrctl build --artifact node-ubuntu2604 --distribution firehpc --subdir firehpc/envs
 $ fatbuildrctl build --artifact node-rocky8 --distribution firehpc --subdir firehpc/envs
 $ fatbuildrctl build --artifact node-rocky9 --distribution firehpc --subdir firehpc/envs
 $ fatbuildrctl build --artifact node-rocky10 --distribution firehpc --subdir firehpc/envs
