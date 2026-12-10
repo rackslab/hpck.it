@@ -31,6 +31,24 @@ $ fatbuildrctl build --artifact node-opensuse15 --distribution firehpc --subdir 
 $ fatbuildrctl build --artifact node-opensuse16 --distribution firehpc --subdir firehpc/envs
 ```
 
+## Ubuntu
+
+The `node-ubuntu2604` image requires the Ubuntu archive keyring
+`/usr/share/keyrings/ubuntu-archive-keyring.gpg` in the Fatbuildr `osi` build
+environment image, based on Fedora rawhide, where mkosi runs. The build fails
+otherwise with:
+
+```
+‣ Keyring for repo http://archive.ubuntu.com/ubuntu not found at /usr/share/keyrings/ubuntu-archive-keyring.gpg
+```
+
+This file is provided by `ubu-keyring` package in Fedora. Install it in the
+`osi` build environment image of the instance before building this image:
+
+```
+# dnf install ubu-keyring
+```
+
 ## Rocky Linux 8
 
 The `node-rocky8` image cannot be built anymore with the mkosi version used by
