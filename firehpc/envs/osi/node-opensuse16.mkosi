@@ -14,6 +14,9 @@ SkeletonTrees=
   /usr/share/distribution-gpg-keys/opensuse/RPM-GPG-KEY-openSUSE-Backports-2023:/usr/lib/rpm/gpupg/keys/gpg-pubkey-suse-backports
   skeleton/opensuse16/repos:/etc/zypp/repos.d
 WithDocs=yes
+# Select regular utilities packages explicitly. Otherwise, zypper may select
+# busybox-* packages (eg. busybox-sed for /usr/bin/sed required by aaa_base)
+# that conflict with regular packages installed afterwards by FireHPC.
 Packages=
   ca-certificates
   ca-certificates-mozilla
@@ -25,6 +28,7 @@ Packages=
   python313-base
   procps
   rpm
+  sed
   systemd
   systemd-networkd
   systemd-resolved

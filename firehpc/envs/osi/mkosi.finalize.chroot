@@ -35,4 +35,18 @@ fi
 
 if [ $DISTRIBUTION == "opensuse" ]; then
   rpm --import /usr/lib/rpm/gpupg/keys/gpg-pubkey-suse-backports
+
+  # busybox-* packages conflict with regular utilities packages and make zypper
+  # fail in non-interactive mode when FireHPC installs packages that require
+  # them. Fail the build if any of them is installed in the image.
+  if rpm -qa 'busybox*' | grep -q .; then
+    echo "error: busybox packages installed in image:" >&2
+    rpm -qa 'busybox*' >&2
+    exit 1
+  fi
+
+  # Lock busybox packages so zypper selects regular utilities packages when it
+  # resolves file dependencies of packages installed afterwards (eg. logrotate
+  # requires /usr/bin/xz, provided by both xz and busybox-xz).
+  zypper --non-interactive addlock 'busybox*'
 fi
