@@ -18,6 +18,7 @@ Packages=
   apt
   ca-certificates
   python3
+  python3-debian
   iproute2
   iputils-ping
   openssh-client
