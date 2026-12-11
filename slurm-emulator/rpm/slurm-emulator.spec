@@ -105,7 +105,12 @@ BuildRequires:  pkgconfig
 %endif
 
 %if %{with cgroupv2}
+# libbpf runtime library is packaged as libbpf1 on openSUSE
+%if %{defined suse_version}
+Requires: libbpf1
+%else
 Requires: libbpf
+%endif
 BuildRequires: kernel-headers
 BuildRequires: pkgconfig(dbus-1)
 %endif
@@ -203,7 +208,12 @@ Requires: libjwt >= 1.10.0
 %endif
 
 %if %{with yaml}
+# libyaml runtime library is packaged as libyaml-0-2 on openSUSE
+%if %{defined suse_version}
+Requires: libyaml-0-2 >= 0.1.7
+%else
 Requires: libyaml >= 0.1.7
+%endif
 BuildRequires: libyaml-devel >= 0.1.7
 %endif
 
