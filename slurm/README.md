@@ -93,6 +93,6 @@ fatbuildrctl build -a slurm -d el8 -m "${BUILD_MESSAGE}" --derivative slurm${SLU
 fatbuildrctl build -a slurm -d el9 -m "${BUILD_MESSAGE}" --derivative slurm${SLURM_VERSION}
 ```
 
-Unfortunately, openSUSE does not distribute libjwt in its repositories. Then
-`--with jwt` must be removed for _buildargs_ when building for these
-distributions.
+Unfortunately, openSUSE does not distribute libjwt in its repositories. The RPM
+spec file ignores `--with jwt` on these distributions, so Slurm is built without
+JWT support on openSUSE with the same _buildargs_.
