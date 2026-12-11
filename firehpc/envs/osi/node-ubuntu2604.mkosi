@@ -1,6 +1,7 @@
 [Distribution]
 Distribution=ubuntu
 Release=resolute
+Repositories=universe
 
 [Output]
 Format=disk
