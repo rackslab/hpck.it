@@ -27,6 +27,13 @@ BuildRequires:  python3-rfl-build
 BuildRequires:  systemd-rpm-macros
 {% if pkg.distribution == "el8" %}
 BuildRequires:  python3-setuptools
+{% elif pkg.distribution in ["suse15", "suse16"] %}
+# pyproject_buildrequires macro is not supported on openSUSE, build
+# dependencies must be explicitely declared for these distributions.
+BuildRequires:  python-rpm-macros
+BuildRequires:  python3-pip
+BuildRequires:  python3-setuptools
+BuildRequires:  python3-wheel
 {% endif %}
 
 %description
@@ -46,8 +53,8 @@ emulate NVIDIA GPUs on emulated cluster compute nodes, for GPU monitoring tools
 such as CEEMS exporter. It does not depend on FireHPC library and it is meant
 to be installed on cluster nodes.
 
-{# %pyproject_buildrequires macro is not supported on el8 #}
-{% if pkg.distribution != "el8" %}
+{# %pyproject_buildrequires macro is not supported on el8 and suse #}
+{% if pkg.distribution not in ["el8", "suse15", "suse16"] %}
 %generate_buildrequires
 cd utils/nvidia-fake
 {% if pkg.distribution == "el9" %}
@@ -62,7 +69,7 @@ rfl-install-setup-generator > /dev/null
 
 %build
 cd utils/nvidia-fake
-{% if pkg.distribution in ["el8", "el9"] %}
+{% if pkg.distribution in ["el8", "el9", "suse15"] %}
 # Setuptools is too old to support PEP 621 metadata in pyproject.toml on these
 # distributions, generate setup.py script with RFL build.
 rfl-install-setup-generator
@@ -91,7 +98,7 @@ install -Dm0644 systemd/firehpc-dcgm-exporter.service \
 
 %check
 # Unit tests require prometheus_client, only check modules can be imported.
-PYTHONPATH=%{buildroot}%{python3_sitelib} %{python3} -c \
+PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} -c \
     'import firehpc_nvidia_fake.smi, firehpc_nvidia_fake.dcgm'
 
 %post nvidia-fake

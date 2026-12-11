@@ -11,7 +11,7 @@ FireHPC source produces these packages:
   on emulated cluster GPU compute nodes. It does not depend on FireHPC library.
 
 RPM packaging only produces `firehpc-nvidia-fake` package, for emulated cluster
-nodes based on RHEL.
+nodes based on RHEL and openSUSE.
 
 # Environments
 
