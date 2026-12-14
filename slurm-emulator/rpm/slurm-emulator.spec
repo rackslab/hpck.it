@@ -70,10 +70,6 @@ URL:		https://slurm.schedmd.com/
 %bcond_with lua
 %bcond_with numa
 %bcond_with nvml
-# libjwt is not available on openSUSE, ignore --with jwt there
-%if %{defined suse_version}
-%undefine _with_jwt
-%endif
 %bcond_with jwt
 %bcond_with yaml
 %bcond_with freeipmi
