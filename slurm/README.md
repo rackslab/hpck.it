@@ -111,6 +111,6 @@ fatbuildrctl build -a slurm -d opensuse15 -m "${BUILD_MESSAGE}" --derivative slu
 fatbuildrctl build -a slurm -d opensuse16 -m "${BUILD_MESSAGE}" --derivative slurm${SLURM_VERSION}
 ```
 
-Unfortunately, openSUSE does not distribute libjwt in its repositories. The RPM
-spec file ignores `--with jwt` on these distributions, so Slurm is built without
-JWT support on openSUSE with the same _buildargs_.
+openSUSE does not distribute libjwt in its repositories, it is provided by
+HPCk.it [`libjwt`](../libjwt/README.md) artifact on these distributions. Build
+it on `opensuse15` and `opensuse16` before Slurm to get JWT support.
